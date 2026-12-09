@@ -1,6 +1,8 @@
 import { Client } from 'ssh2';
 import { readdirSync, statSync } from 'fs';
-import { join, posix } from 'path';
+import { join, posix, relative } from 'path';
+import { minimatch } from 'minimatch';
+import MANDATORY_EXCLUDE from '../mandatory-exclude.json';
 
 import { connectOptions } from './config';
 const [localRoot, remoteRoot] = process.argv.slice(2);
@@ -15,8 +17,8 @@ const dirs: string[] = [remoteRoot];
 
 const walk = (l: string, r: string) => {
 	for (const name of readdirSync(l)) {
-		if (name === '.DS_Store') continue;
 		const lp = join(l, name);
+		if (MANDATORY_EXCLUDE.some((p) => minimatch(relative(localRoot, lp).split('\\').join('/'), p, { dot: true }))) continue;
 		const rp = posix.join(r, name);
 		if (statSync(lp).isDirectory()) {
 			dirs.push(rp);

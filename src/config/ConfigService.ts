@@ -1,6 +1,8 @@
 import { promises as fs } from "fs";
 import path from "path";
 import type { ConnectConfig } from "ssh2";
+// Working files that must never reach a server (keys, settings, repo, AI notes, dev sources), whatever config.json says
+import MANDATORY_EXCLUDE from "../../mandatory-exclude.json";
 
 // Interface for deploy configuration, defining commands for individual steps
 export interface DeploymentConfig {
@@ -58,6 +60,7 @@ export class ConfigService {
                 throw new Error("Field 'deployment' must be an object with a 'steps' field");
             }
         }
+        config.exclude = [...new Set([...MANDATORY_EXCLUDE, ...config.exclude])];
         return config as Config;
     }
 }

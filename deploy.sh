@@ -38,7 +38,7 @@ while IFS= read -r e; do
   [ -n "$e" ] && RSYNC_ARGS+=(--exclude "$e")
 done < <(python3 -c "
 import json
-for p in json.load(open('$CONFIG'))['exclude']:
+for p in json.load(open('mandatory-exclude.json')) + json.load(open('$CONFIG'))['exclude']:
     print(p[3:] if p.startswith('**/') else p)
 ")
 

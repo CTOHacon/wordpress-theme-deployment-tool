@@ -76,6 +76,8 @@ An array of glob patterns for files/folders to exclude from deployment:
 - Use `**/pattern` for recursive exclusion
 - Supports standard glob patterns
 
+`mandatory-exclude.json` is always added on top of `exclude` (SFTP deploy, `deploy.sh`, `tools/upload-dir.ts`), so a project config cannot forget it: `.git`, `.deployment` (config and keys), `.claude*`, `CLAUDE.md`, `task/`, `node_modules`, `*.bak*`, `.env`, keys, logs, macOS junk and dev sources (`*.scss`, `*.ts`, `package.json`, lock files). From `source/` only `build/` and the PHP templates reach the server. Excluded files already on a server stay there: remove them by hand, with a backup.
+
 #### Deployment Steps (`deployment.steps`)
 
 Optional commands to run on the remote server after deployment (both the SFTP deploy and `deploy.sh --apply` run them; `{remote_theme_path}` is substituted):
